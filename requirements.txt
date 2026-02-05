@@ -1,0 +1,4 @@
+# Requirements for PID Controller Project
+
+# No external dependencies required for basic functionality
+# Python standard library only
