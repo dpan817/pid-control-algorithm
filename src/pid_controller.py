@@ -51,11 +51,14 @@ class PIDController:
                 dt = 0.0
             else:
                 dt = float(dt)
+            # On first update, don't calculate derivative (no previous data)
+            derivative_exists = False
         else:
             if dt is None:
                 dt = current_time - self._last_time
             else:
                 dt = float(dt)
+            derivative_exists = True
         
         self._last_time = current_time
         
@@ -66,13 +69,14 @@ class PIDController:
         proportional = self.kp * error
         
         # Integral term
+        # Only integrate if we have a valid time interval
         if dt > 0:
             self._integral += error * dt
         integral = self.ki * self._integral
         
         # Derivative term
         derivative = 0.0
-        if dt > 0:
+        if dt > 0 and derivative_exists:
             derivative_value = (error - self._last_error) / dt
             derivative = self.kd * derivative_value
         
