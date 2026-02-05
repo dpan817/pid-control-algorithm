@@ -66,7 +66,8 @@ class PIDController:
         proportional = self.kp * error
         
         # Integral term
-        self._integral += error * dt
+        if dt > 0:
+            self._integral += error * dt
         integral = self.ki * self._integral
         
         # Derivative term
