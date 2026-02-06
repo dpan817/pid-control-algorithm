@@ -48,14 +48,34 @@ while True:
 Run the comprehensive test suite to verify the implementation:
 
 ```bash
-python -m pytest tests/
-```
-
-Or run the tests directly:
-
-```bash
 python tests/test_pid_controller.py
 ```
+
+Run all tests including convergence visualization:
+
+```bash
+python run_all_tests.py
+```
+
+Or run individual test files:
+
+```bash
+# Unit tests
+python tests/test_pid_controller.py
+
+# Convergence visualization tests
+python tests/test_quick_convergence.py
+
+# Full convergence analysis (generates multiple plots)
+python tests/test_convergence_curves.py
+```
+
+## New Features
+
+- **Convergence Visualization**: New test files that generate plots showing how the PID controller converges to the setpoint over time
+- **Performance Metrics**: Calculation of settling time, overshoot, and steady-state error
+- **Gain Comparison**: Visual comparison of different PID parameter sets
+- **Disturbance Rejection Tests**: Analysis of how the controller responds to external disturbances
 
 ## Project Structure
 
@@ -64,9 +84,12 @@ pid-control-algorithm/
 ├── src/
 │   └── pid_controller.py     # Main PID controller implementation
 ├── tests/
-│   └── test_pid_controller.py # Comprehensive test suite
-├── docs/                     # Documentation
-└── README.md                 # This file
+│   ├── test_pid_controller.py    # Comprehensive unit test suite
+│   ├── test_quick_convergence.py # Quick convergence visualization
+│   └── test_convergence_curves.py # Full convergence analysis with plots
+├── run_all_tests.py              # Script to run all tests
+├── docs/                         # Documentation
+└── README.md                     # This file
 ```
 
 ## License
